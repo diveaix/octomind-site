@@ -1,5 +1,7 @@
 # Octomind website
 
+Live at https://octomind-z28z.onrender.com
+
 The finished website, ready to serve: everything in `public/` is static. Render publishes that folder after running `build.sh`.
 
 | Render setting | Value |
