@@ -36,6 +36,8 @@
         };
         size();
         new ResizeObserver(size).observe(root);
+        // A browser only unpacks a font when it's first needed, and shows the page without it meanwhile. So: now.
+        for (const font of ['"Jersey 10"', "Rubik"]) document.fonts.load("16px " + font);
       })();
     </script>
     <header>
