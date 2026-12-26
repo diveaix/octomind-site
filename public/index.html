@@ -15,22 +15,22 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="./icon.png" />
     <link rel="preload" href="./swimmers.png" as="image" />
-    <script type="module" crossorigin src="./assets/index-DJoMSRf2.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/site-BddQZMcQ.js">
+    <script type="module" crossorigin src="./assets/index-DFLrG6K2.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/site-C5Dy9T39.js">
     <link rel="modulepreload" crossorigin href="./assets/twenty-D-Zkcckf.js">
-    <link rel="modulepreload" crossorigin href="./assets/terms-CKDpwXvX.js">
-    <link rel="modulepreload" crossorigin href="./assets/learn-9XNPLaYg.js">
-    <link rel="modulepreload" crossorigin href="./assets/pool-BH2H7wU7.js">
-    <link rel="modulepreload" crossorigin href="./assets/comic-tlGUVW6M.js">
-    <link rel="stylesheet" crossorigin href="./assets/site-BtWs17oN.css">
-    <link rel="stylesheet" crossorigin href="./assets/pool-B5yOWIe1.css">
+    <link rel="modulepreload" crossorigin href="./assets/terms-ClPrFFmW.js">
+    <link rel="modulepreload" crossorigin href="./assets/pool-6qPofStY.js">
+    <link rel="modulepreload" crossorigin href="./assets/learn-2zmQgxLQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/lesson-BG0u2OzF.js">
+    <link rel="stylesheet" crossorigin href="./assets/site-DNEq6KhW.css">
+    <link rel="stylesheet" crossorigin href="./assets/lesson-B5yOWIe1.css">
   </head>
   <body class="home">
-    <a class="skip" href="#mint">Skip to minting</a>
+    <a class="skip" href="#people">Skip to the octopuses</a>
     <header>
       <a class="logo" href="./"><img src="./wordmark.svg" width="170" height="26" alt="Octomind home" /></a>
       <nav aria-label="Pages">
-        <a href="#mint" aria-current="page">Mint</a>
+        <a href="./mint.html">Mint</a>
         <a href="./octopuses.html">Octopuses</a>
         <a href="./arena.html">Arena</a>
         <a href="./champions.html">Champions</a>
@@ -40,41 +40,13 @@
     </header>
 
     <main>
-      <section id="mint" class="thirds">
+      <section id="top">
         <canvas id="reef-scene" aria-hidden="true"></canvas>
-        <div class="two say">
-          <h1><img src="./wordmark.svg" width="850" height="130" alt="Octomind" /></h1>
-          <p class="tag">Train an octopus. Race it for the pot.</p>
+        <h1><img src="./wordmark.svg" width="850" height="130" alt="Octomind" /></h1>
+        <div class="say">
+          <p class="tag"><span>Train an octopus.</span> <span>Race it for the pot.</span></p>
+          <a class="btn big" href="./mint.html">Mint an octopus</a>
         </div>
-        <form id="panel" class="slab">
-          <h2>Mint an octopus</h2>
-          <p>One of 10,000 pixel octopuses on Ink. Each has a small brain, stored on-chain, and it only knows what you teach it.</p>
-
-          <div class="supply">
-            <p><b id="minted">0</b> of <span id="supply">10,000</span> minted</p>
-            <div id="bar" class="bar" role="progressbar" aria-label="Octopuses minted" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
-          </div>
-
-          <div class="order">
-            <div class="stepper">
-              <button id="less" class="btn quiet" type="button" aria-label="One fewer">−</button>
-              <output id="quantity" aria-label="How many to mint">1</output>
-              <button id="more" class="btn quiet" type="button" aria-label="One more">+</button>
-            </div>
-            <p><b id="cost">Free</b><span id="limit"></span></p>
-          </div>
-
-          <button id="go" class="btn main" type="submit" disabled>Loading…</button>
-          <button id="try" class="btn quiet" type="button">Teach one for free first</button>
-          <p id="note" class="note" role="status"></p>
-        </form>
-      </section>
-
-      <section id="mine" hidden>
-        <canvas data-sea="still" aria-hidden="true"></canvas>
-        <div class="head"><div><h2>Your octopuses</h2><p id="mine-note"></p></div></div>
-        <ul id="mine-list" class="tiles"></ul>
-        <button id="mine-more" class="btn more-below" type="button" hidden>Show more</button>
       </section>
 
       <section id="people">
@@ -213,7 +185,7 @@
       <div class="base">
         <div class="columns">
           <div><a class="logo" href="./"><img src="./wordmark.svg" width="255" height="39" alt="Octomind home" loading="lazy" /></a><p id="links"></p></div>
-          <div><h3>Octopuses</h3><ul><li><a href="./#mint">Mint one</a></li><li><a href="./octopuses.html">See who's in there</a></li><li><a href="./#originals">The twenty</a></li></ul></div>
+          <div><h3>Octopuses</h3><ul><li><a href="./mint.html">Mint one</a></li><li><a href="./octopuses.html">See who's in there</a></li><li><a href="./#originals">The twenty</a></li></ul></div>
           <div><h3>The game</h3><ul><li><a href="./#brains">Free lesson</a></li><li><a href="./arena.html">Arena</a></li><li><a href="./champions.html">Champions</a></li></ul></div>
           <div><h3>The rules</h3><ul><li><a href="./guide.html">Guide</a></li><li><a href="./guide.html#fair">Is it fair?</a></li><li><a href="./guide.html#risks">Risks and privacy</a></li></ul></div>
         </div>
