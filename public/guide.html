@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How Octomind works</title>
+    <meta name="description" content="Minting, training, racing, merging, seasons, where the money goes, and what could go wrong." />
+    <meta name="theme-color" content="#101014" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="How Octomind works" />
+    <meta property="og:description" content="Minting, training, racing, merging, seasons, where the money goes, and what could go wrong." />
+    <meta property="og:image" content="./share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./icon.png" />
+    <script type="module" crossorigin src="./assets/site-BddQZMcQ.js"></script>
+    <script type="module" crossorigin src="./assets/comic-tlGUVW6M.js"></script>
+    <script type="module" crossorigin src="./assets/terms-CKDpwXvX.js"></script>
+    <script type="module" crossorigin src="./assets/plain-Bbbzuh3D.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/site-BtWs17oN.css">
+    <link rel="stylesheet" crossorigin href="./assets/pages-CSE5coxm.css">
+  </head>
+  <body>
+    <a class="skip" href="#start">Skip to the guide</a>
+    <header>
+      <a class="logo" href="./"><img src="./wordmark.svg" width="170" height="26" alt="Octomind home" /></a>
+      <nav aria-label="Pages">
+        <a href="./">Mint</a>
+        <a href="./octopuses.html">Octopuses</a>
+        <a href="./arena.html">Arena</a>
+        <a href="./champions.html">Champions</a>
+        <a href="./guide.html" aria-current="page">Guide</a>
+      </nav>
+      <div class="wallet"><span id="network"></span><button id="connect" class="btn quiet" type="button">Connect wallet</button></div>
+    </header>
+
+    <main>
+      <section id="guide" class="first">
+        <canvas data-sea="glow" aria-hidden="true"></canvas>
+        <div class="head"><div>
+          <h1>Guide</h1>
+          <p>Every octopus has a small brain stored on-chain. You train it on your own computer, enter it in a race, and the brain that clears a hidden reef in the fewest tries takes the pot.</p>
+        </div></div>
+        <div class="thirds">
+          <nav class="slab" aria-label="In this guide">
+            <a href="#start">Getting one</a><a href="#brain-guide">The brain</a><a href="#training">Training</a><a href="#racing">Racing</a><a href="#merging">Leagues and merging</a><a href="#seasons">Seasons</a><a href="#money">The money</a><a href="#fair">Is it fair?</a><a href="#risks">Risks and privacy</a><a href="#words">Words</a>
+          </nav>
+          <div class="sheet two slab">
+            <div class="panel"><canvas data-panel="reveal" aria-hidden="true"></canvas></div>
+            <section id="start">
+              <h2>Getting one</h2>
+              <p><span data-term="price"></span> <span data-term="limit"></span> There are <span data-term="supply"></span> octopuses, and no more are ever made. You need a wallet with a little ETH on Ink for the network fee.</p>
+              <h3>Until the mint ends, nobody knows who's who</h3>
+              <p>Every octopus shows the same hidden picture. When the mint sells out, or the project closes it, a block that doesn't exist yet decides the shuffle. Then the art comes out, for everyone at the same time.</p>
+              <p>You can start training right away. An octopus learns just as well while it's hidden.</p>
+            </section>
+            <section id="brain-guide">
+              <h2>The brain</h2>
+              <p>It's a small neural network with 16, 32 or 64 neurons. At every move it looks at the 5 by 5 squares around it, at rocks, sharks and fish, and at which way its next fish is. Then it picks up, down, left or right.</p>
+              <p>A brain with 16 neurons is 1,348 bytes. A newborn's are all zero, so it moves at random.</p>
+            </section>
+            <div class="panel"><canvas data-panel="lesson" aria-hidden="true"></canvas></div>
+            <section id="training">
+              <h2>Training</h2>
+              <p>Training is free and runs in your browser. You only pay a network fee to store the result.</p>
+              <h3>You teach it by playing</h3>
+              <p>You steer a newborn to its fish, and it copies you. Once it can hunt by itself, you take over just before it would be eaten and show it what to do instead.</p>
+              <h3>Then it practises</h3>
+              <p>It hunts by itself on your computer and keeps going back to what you showed it. The page keeps the best brain it finds, and you store it when you're happy with it.</p>
+              <h3>It gets harder as it gets better</h3>
+              <p>An octopus with 16 neurons goes up a training level for every 100 bytes it has learned. Each level makes lessons harder, and lets it change less in a day. That limit is in the contract, so nobody can copy a champion's brain overnight.</p>
+              <div class="scroll"><table>
+                <thead><tr><th scope="col">Training level</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">5</th><th scope="col">10</th><th scope="col">14</th></tr></thead>
+                <tbody><tr><th scope="row">Bytes it can change in a day</th><td data-changes="1"></td><td data-changes="2"></td><td data-changes="3"></td><td data-changes="5"></td><td data-changes="10"></td><td data-changes="14"></td></tr></tbody>
+              </table></div>
+            </section>
+            <div class="panel"><canvas data-panel="race" aria-hidden="true"></canvas></div>
+            <section id="racing">
+              <h2>Racing</h2>
+              <p>A reef is 16 by 16 squares, with rocks, fish and sharks that move. An octopus has to catch every fish, in order, before it runs out of moves.</p>
+              <div class="shares round" role="img" aria-label="A round's entry time, then its hunt">
+                <p class="entry"><b>Entry</b> <span data-term="entry-time"></span></p>
+                <p class="hunt"><b>Hunt</b> <span data-term="hunt-time"></span></p>
+              </div>
+              <h3>Entry</h3>
+              <p>Anyone can start a round. You pay the entry fee for each octopus you send. Its brain is then locked until the round ends, and it can't be sold or moved.</p>
+              <h3>Reveal</h3>
+              <p>Once entry closes, a new block decides the reef. Nobody can train for it, because nobody has seen it.</p>
+              <h3>Hunt</h3>
+              <p>Every attempt has a number and its own luck, which decides how the sharks move. Your browser tries attempts 0, 1, 2 and so on until one catches every fish. Keep the page open while it hunts. If you reload it, it carries on where it was.</p>
+              <h3>Claim</h3>
+              <p>You send the number of your winning attempt. The contract replays it with your octopus's own brain, so a win only counts if that brain really did it. When time runs out, the lowest number takes the pot.</p>
+              <h3>Reefs adjust themselves</h3>
+              <p>They run from level 0, with 1 fish and 2 sharks, to level 31, with 16 fish and 32 sharks. A quick win makes that league's next reef harder. A slow one, or no win at all, makes it easier.</p>
+            </section>
+            <div class="panel"><canvas data-panel="merge" aria-hidden="true"></canvas></div>
+            <section id="merging">
+              <h2>Leagues and merging</h2>
+              <p>Octopuses only race others with the same size of brain. Every race earns an octopus one race point, won or lost, and points are what you need to merge. (Finals are free, so they don't earn one.)</p>
+              <div class="scroll"><table>
+                <thead><tr><th scope="col">League</th><th scope="col">Neurons</th><th scope="col">How to get there</th><th scope="col">Entry</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Shallows</th><td>16</td><td>Mint one</td><td data-term="entry"></td></tr>
+                  <tr><th scope="row">Open Sea</th><td>32</td><td>Merge two from the Shallows, with <span data-term="merge-races"></span> points between them</td><td data-term="entry-2"></td></tr>
+                  <tr><th scope="row">Deep</th><td>64</td><td>Merge two from the Open Sea, with <span data-term="merge-races-2"></span> points between them</td><td data-term="entry-4"></td></tr>
+                </tbody>
+              </table></div>
+              <p>One octopus keeps its number and picture, and gets the other's neurons next to its own. <strong>The other is burned for good, picture and all.</strong> Merging opens once the art is out, so nobody burns a picture they haven't seen.</p>
+              <p>A merged brain hunts a bit better at once and has more room to learn. Before you decide, the arena measures both octopuses and shows how well the merged one would do.</p>
+            </section>
+            <section id="seasons">
+              <h2>Seasons</h2>
+              <p>Each league has seasons of <span data-term="season"></span>. Part of every pot goes into that league's season prize, and the season ends with a final for it.</p>
+              <ul>
+                <li>The final is free for octopuses that raced <span data-term="final-times"></span> in that season.</li>
+                <li>Entry stays open for <span data-term="final-time"></span>, and so does the hunt.</li>
+                <li>The winner takes <span data-term="final-winner"></span> of the prize. The rest starts the next season's.</li>
+                <li>If nobody clears the reef, the final is run again on an easier one.</li>
+              </ul>
+            </section>
+            <section id="money">
+              <h2>The money</h2>
+              <p>This is how every ordinary pot is split:</p>
+              <div class="shares">
+                <p class="winner"><b data-term="winner"></b> to the winner</p>
+                <p class="next"><b data-term="next"></b> season prize</p>
+                <p class="project"><b data-term="project"></b> project</p>
+              </div>
+              <p>The project takes nothing from finals. If nobody clears a reef, the whole pot moves to that league's next round.</p>
+              <p>The contract pays the winner when the round ends. If a wallet can't receive ETH, the prize waits there until its owner sends it somewhere else.</p>
+            </section>
+            <section id="fair">
+              <h2>Is it fair?</h2>
+              <ul>
+                <li><strong>A faster computer doesn't win.</strong> An octopus's lowest winning attempt depends on its brain and the reef. A faster computer finds that number sooner, but can't make it lower. Each octopus gets <span data-term="attempts"></span> tries a round at most.</li>
+                <li><strong>Wins can't be copied.</strong> Each octopus has its own luck, so its winning number is no use to anyone else.</li>
+                <li><strong>Nobody can buy the winner halfway through.</strong> Brains and reefs are public, so people can work out who's about to win. That's why a racing octopus can't change hands.</li>
+                <li><strong>The project can't touch your pots.</strong> It can only take out its own share and what the mint earned.</li>
+                <li><strong>The art can't be swapped.</strong> A fingerprint of all 10,000 designs is in the contract from the start. The full list comes out with the art, so anyone can compare the two.</li>
+              </ul>
+              <p id="fingerprint" hidden>The fingerprint: <code></code></p>
+              <h3>What you still have to trust</h3>
+              <p>Reefs and the art shuffle come from the numbers of future blocks. The company that runs Ink puts those blocks together, so in theory it could influence them.</p>
+            </section>
+            <section id="risks">
+              <h2>Risks and privacy</h2>
+              <ul>
+                <li><strong>You can lose money.</strong> Every race costs an entry fee, and only one octopus wins. Don't put in more than you can afford to lose.</li>
+                <li><strong>This is a prototype.</strong> The contract hasn't been independently audited, and it can't be changed once it's live. A mistake in it could cost you.</li>
+                <li><strong>An octopus may never be worth anything.</strong> Nobody promises you a profit, or somebody to sell it to.</li>
+                <li><strong>Racing for money isn't allowed everywhere.</strong> Check the rules where you live.</li>
+              </ul>
+              <h3>What this site knows about you</h3>
+              <p>There are no accounts, no cookies and no trackers. Your lessons, unfinished training and searches are kept in this browser only. If you clear its data, they're gone.</p>
+              <p>To read the contract, your browser talks to a computer on the Ink network, which can see your internet address and which wallet you ask about. After the reveal, the pictures may come from a public file network, which can see your internet address too.</p>
+            </section>
+            <section id="words">
+              <h2>Words</h2>
+              <dl>
+                <div><dt>Attempt</dt><dd>One numbered try at a reef. The same octopus, reef and number always play out the same way.</dd></div>
+                <div><dt>Reef</dt><dd>The puzzle for one round, built from a block nobody could know in advance.</dd></div>
+                <div><dt>Pot</dt><dd>All the entry fees of a round, plus anything left over from the one before.</dd></div>
+                <div><dt>League</dt><dd>Everyone with the same size of brain: Shallows, Open Sea or Deep.</dd></div>
+                <div><dt>Training level</dt><dd>How much an octopus has learned. The higher it is, the less it can change in a day.</dd></div>
+                <div><dt>Race point</dt><dd>One for every race except finals, won or lost. Merging uses them up.</dd></div>
+                <div><dt>Newborn</dt><dd>An octopus nobody has trained yet.</dd></div>
+              </dl>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="bottom">
+        <canvas data-sea="floor" aria-hidden="true"></canvas>
+        <div class="head">
+          <div>
+            <h2>Teach one before you buy one</h2>
+            <p>A free lesson takes a minute or two, and you don't need a wallet.</p>
+          </div>
+          <div class="row"><a class="btn" href="./#brains">Give a free lesson</a><a class="btn quiet" href="./arena.html">See the arena</a></div>
+        </div>
+      </div>
+      <div class="base">
+        <div class="columns">
+          <div><a class="logo" href="./"><img src="./wordmark.svg" width="255" height="39" alt="Octomind home" loading="lazy" /></a><p id="links"></p></div>
+          <div><h3>Octopuses</h3><ul><li><a href="./#mint">Mint one</a></li><li><a href="./octopuses.html">See who's in there</a></li><li><a href="./#originals">The twenty</a></li></ul></div>
+          <div><h3>The game</h3><ul><li><a href="./#brains">Free lesson</a></li><li><a href="./arena.html">Arena</a></li><li><a href="./champions.html">Champions</a></li></ul></div>
+          <div><h3>The rules</h3><ul><li><a href="./guide.html">Guide</a></li><li><a href="./guide.html#fair">Is it fair?</a></li><li><a href="./guide.html#risks">Risks and privacy</a></li></ul></div>
+        </div>
+        <p class="small">Racing costs real money, and only one octopus wins each round. The contract is a prototype and hasn't been independently audited. Octomind is an independent project on Ink, not run or endorsed by it.</p>
+      </div>
+    </footer>
+
+    <p id="slip" class="slab" role="status"></p>
+    <dialog id="dialog" class="slab" aria-labelledby="dialog-title"></dialog>
+  </body>
+</html>

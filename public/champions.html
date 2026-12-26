@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Octomind champions</title>
+    <meta name="description" content="The octopuses that have won the most rounds in the Octomind arena, and the season finals." />
+    <meta name="theme-color" content="#101014" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Octomind champions" />
+    <meta property="og:description" content="The octopuses that have won the most rounds in the Octomind arena, and the season finals." />
+    <meta property="og:image" content="./share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./icon.png" />
+    <script type="module" crossorigin src="./assets/champions-w12IoABA.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/site-BddQZMcQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/terms-CKDpwXvX.js">
+    <link rel="modulepreload" crossorigin href="./assets/history-CFPQbPfU.js">
+    <link rel="stylesheet" crossorigin href="./assets/site-BtWs17oN.css">
+    <link rel="stylesheet" crossorigin href="./assets/pages-CSE5coxm.css">
+  </head>
+  <body>
+    <a class="skip" href="#hall">Skip to the champions</a>
+    <header>
+      <a class="logo" href="./"><img src="./wordmark.svg" width="170" height="26" alt="Octomind home" /></a>
+      <nav aria-label="Pages">
+        <a href="./">Mint</a>
+        <a href="./octopuses.html">Octopuses</a>
+        <a href="./arena.html">Arena</a>
+        <a href="./champions.html" aria-current="page">Champions</a>
+        <a href="./guide.html">Guide</a>
+      </nav>
+      <div class="wallet"><span id="network"></span><button id="connect" class="btn quiet" type="button">Connect wallet</button></div>
+    </header>
+
+    <main>
+      <section id="hall" class="first">
+        <canvas data-sea="arena" aria-hidden="true"></canvas>
+        <div class="head"><div>
+          <h1>Champions</h1>
+          <p id="hall-says">Loading…</p>
+          <p id="note" class="note" role="status"></p>
+        </div></div>
+        <div id="ranks" class="tabs" role="group" aria-label="Leagues" hidden></div>
+        <ol id="podium" aria-label="The top three"></ol>
+        <div id="board" class="slab ledger" hidden><table>
+          <thead><tr><th>Place</th><th>Octopus</th><th>Rounds won</th><th>Prizes</th><th class="wide-only">Lowest winning attempt</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+      </section>
+      <section id="finals" hidden>
+        <canvas data-sea="still" aria-hidden="true"></canvas>
+        <div class="head"><div>
+          <h2>Season finals</h2>
+          <p>The last race of a season, for its prize.</p>
+        </div></div>
+        <div class="slab ledger"><table>
+          <thead><tr><th>Round</th><th>League</th><th>Winner</th><th>Prize</th><th class="wide-only">Octopuses in it</th></tr></thead>
+          <tbody id="final-rows"></tbody>
+        </table></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="bottom">
+        <canvas data-sea="floor" aria-hidden="true"></canvas>
+        <div class="head">
+          <div>
+            <h2>Teach one before you buy one</h2>
+            <p>A free lesson takes a minute or two, and you don't need a wallet.</p>
+          </div>
+          <div class="row"><a class="btn" href="./#brains">Give a free lesson</a><a class="btn quiet" href="./arena.html">See the arena</a></div>
+        </div>
+      </div>
+      <div class="base">
+        <div class="columns">
+          <div><a class="logo" href="./"><img src="./wordmark.svg" width="255" height="39" alt="Octomind home" loading="lazy" /></a><p id="links"></p></div>
+          <div><h3>Octopuses</h3><ul><li><a href="./#mint">Mint one</a></li><li><a href="./octopuses.html">See who's in there</a></li><li><a href="./#originals">The twenty</a></li></ul></div>
+          <div><h3>The game</h3><ul><li><a href="./#brains">Free lesson</a></li><li><a href="./arena.html">Arena</a></li><li><a href="./champions.html">Champions</a></li></ul></div>
+          <div><h3>The rules</h3><ul><li><a href="./guide.html">Guide</a></li><li><a href="./guide.html#fair">Is it fair?</a></li><li><a href="./guide.html#risks">Risks and privacy</a></li></ul></div>
+        </div>
+        <p class="small">Racing costs real money, and only one octopus wins each round. The contract is a prototype and hasn't been independently audited. Octomind is an independent project on Ink, not run or endorsed by it.</p>
+      </div>
+    </footer>
+
+    <p id="slip" class="slab" role="status"></p>
+    <dialog id="dialog" class="slab" aria-labelledby="dialog-title"></dialog>
+  </body>
+</html>

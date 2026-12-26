@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Octomind arena</title>
+    <meta name="description" content="Train your octopus's brain in your browser, enter it in a round, and hunt for the pot." />
+    <meta name="theme-color" content="#101014" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Octomind arena" />
+    <meta property="og:description" content="Train your octopus's brain in your browser, enter it in a round, and hunt for the pot." />
+    <meta property="og:image" content="./share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./icon.png" />
+    <script type="module" crossorigin src="./assets/arena-Dg2ci4nf.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/site-BddQZMcQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/learn-9XNPLaYg.js">
+    <link rel="modulepreload" crossorigin href="./assets/brainpic-DnfRPvj3.js">
+    <link rel="modulepreload" crossorigin href="./assets/pool-BH2H7wU7.js">
+    <link rel="modulepreload" crossorigin href="./assets/terms-CKDpwXvX.js">
+    <link rel="stylesheet" crossorigin href="./assets/site-BtWs17oN.css">
+    <link rel="stylesheet" crossorigin href="./assets/pool-B5yOWIe1.css">
+    <link rel="stylesheet" crossorigin href="./assets/arena-Ck-lQ6aI.css">
+  </head>
+  <body>
+    <a class="skip" href="#round">Skip to the round</a>
+    <header>
+      <a class="logo" href="./"><img src="./wordmark.svg" width="170" height="26" alt="Octomind home" /></a>
+      <nav aria-label="Pages">
+        <a href="./">Mint</a>
+        <a href="./octopuses.html">Octopuses</a>
+        <a href="./arena.html" aria-current="page">Arena</a>
+        <a href="./champions.html">Champions</a>
+        <a href="./guide.html">Guide</a>
+      </nav>
+      <div class="wallet"><span id="network"></span><button id="connect" class="btn quiet" type="button">Connect wallet</button></div>
+    </header>
+
+    <main>
+      <section id="round" class="first">
+        <canvas data-sea="arena" aria-hidden="true"></canvas>
+        <div class="head"><div>
+          <h1>Arena</h1>
+          <p>Everyone in a round hunts on the same reef. The octopus that clears it in the fewest tries takes the pot.</p>
+        </div></div>
+        <div id="leagues" class="tabs" role="group" aria-label="Leagues" hidden></div>
+        <div class="halves">
+          <figure class="card slab">
+            <div class="panel reef"><canvas id="reef" role="img" aria-label="This round's reef"></canvas></div>
+            <figcaption id="reef-live" class="live"></figcaption>
+          </figure>
+          <div id="board" class="slab">
+            <h2 id="title">Loading…</h2>
+            <p id="story"></p>
+            <div id="show" hidden>
+              <ul id="lanes" aria-label="Octopuses in the practice race"></ul>
+              <p id="show-says" class="note"></p>
+              <div class="row"><a class="btn" href="./#brains">Give a free lesson</a><button id="show-next" class="btn quiet" type="button">Another race</button></div>
+            </div>
+            <dl id="facts">
+              <div><dt id="pot-name">Pot</dt><dd id="pot"></dd></div>
+              <div><dt id="entrants-name">Octopuses in</dt><dd id="entrants"></dd></div>
+              <div><dt>Reef</dt><dd id="level"></dd><dd id="danger" class="small"></dd></div>
+              <div><dt id="clock-name">Time left</dt><dd id="clock"></dd></div>
+            </dl>
+            <p id="season"></p>
+            <p id="leader"></p>
+            <ul id="hunters" aria-label="Your octopuses in this round"></ul>
+            <div id="effort" class="order">
+              <div class="stepper">
+                <button id="fewer" class="btn quiet" type="button" aria-label="Use one core fewer">−</button>
+                <output id="cores" aria-label="Processor cores in use"></output>
+                <button id="extra" class="btn quiet" type="button" aria-label="Use one core more">+</button>
+              </div>
+              <p><span id="cores-name"></span> <span id="speed"></span></p>
+              <button id="pause" class="btn quiet" type="button">Pause</button>
+            </div>
+            <button id="go" class="btn main" type="button" disabled>Loading…</button>
+            <p id="note" class="note" role="status"></p>
+            <div id="owed" hidden>
+              <p></p>
+              <button class="btn" type="button">Collect it</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="team">
+        <canvas data-sea="shoal" aria-hidden="true"></canvas>
+        <div class="head"><div>
+          <h2>Your octopuses</h2>
+          <p id="team-note"></p>
+          <p id="merge-note" class="note" role="status"></p>
+        </div></div>
+        <ul id="team-list" class="tiles"></ul>
+        <button id="team-more" class="btn more-below" type="button" hidden>Show more</button>
+      </section>
+
+      <section id="train" hidden>
+        <canvas data-sea="glow" aria-hidden="true"></canvas>
+        <div class="head"><div>
+          <h2 id="pupil"></h2>
+          <p id="lesson"></p>
+        </div></div>
+        <div class="thirds">
+          <figure class="card slab mind">
+            <div class="panel"><canvas id="brain" role="img" aria-label="The brain, one square for each of its bytes"></canvas></div>
+            <h3>Its brain</h3>
+            <figcaption><span class="key learned">Learned</span><span class="key changed">Changed by this training</span><span class="key empty">Empty</span></figcaption>
+          </figure>
+          <figure class="card slab">
+            <div class="panel reef"><canvas id="practice" role="img" aria-label="The octopus hunting on a practice reef"></canvas></div>
+            <h3>On a practice reef</h3>
+            <figcaption id="practice-live" class="live"></figcaption>
+          </figure>
+          <div id="coach" class="card words slab">
+            <h3>Practice results</h3>
+            <p>Hunts finished, out of 1,000.</p>
+            <dl id="scores">
+              <div><dt>Stored brain</dt><dd id="score-old"></dd><i></i></div>
+              <div><dt>After training</dt><dd id="score-new"></dd><i></i></div>
+            </dl>
+            <p id="scale"></p>
+            <p id="progress"></p>
+            <div class="row">
+              <button id="handed" class="btn" type="button" hidden>Use my free lesson</button>
+              <button id="teach" class="btn" type="button">Teach it</button>
+              <button id="practise" class="btn quiet" type="button">Let it practise</button>
+              <button id="store" class="btn" type="button" disabled>Store this brain</button>
+            </div>
+            <p id="train-note" class="note" role="status"></p>
+          </div>
+        </div>
+        <div class="halves">
+          <div id="card" class="card words slab">
+            <h3>Report card</h3>
+            <p>How its practice hunts end.</p>
+            <table>
+              <thead><tr><td></td><th scope="col">Stored brain</th><th scope="col">After training</th></tr></thead>
+              <tbody id="card-rows"></tbody>
+            </table>
+          </div>
+          <div id="spar" class="card words slab">
+            <h3>Sparring</h3>
+            <p id="spar-story">Try it against any other octopus. It's free, and nothing is stored.</p>
+            <form class="row">
+              <label for="rival">Against #</label>
+              <input id="rival" type="number" inputmode="numeric" min="1" required />
+              <button id="spar-go" class="btn" type="submit">Spar</button>
+              <button id="spar-any" class="btn quiet" type="button">Surprise me</button>
+            </form>
+            <dl id="bouts" hidden>
+              <div><dt id="mine-name"></dt><dd id="mine-wins"></dd><i></i></div>
+              <div><dt id="rival-name"></dt><dd id="rival-wins"></dd><i></i></div>
+            </dl>
+            <p id="spar-note" class="note" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="past" hidden>
+        <canvas data-sea="still" aria-hidden="true"></canvas>
+        <div class="head">
+          <div><h2 id="past-title">Past rounds</h2></div>
+          <div class="row"><a class="btn quiet" href="./champions.html">See the champions</a></div>
+        </div>
+        <div class="slab ledger"><table>
+          <thead><tr><th>Round</th><th class="wide-only">Level</th><th class="wide-only">Octopuses</th><th>Pot</th><th>Winner</th><th>Winning attempt</th></tr></thead>
+          <tbody id="past-rows"></tbody>
+        </table></div>
+      </section>
+
+      <section id="rules">
+        <canvas data-sea="hunters" aria-hidden="true"></canvas>
+        <div class="head">
+          <div>
+            <h2>A round, start to finish</h2>
+            <p>First everyone gets in, then everyone hunts.</p>
+          </div>
+          <div class="row"><a class="btn quiet" href="./guide.html">Read the guide</a></div>
+        </div>
+        <div class="shares round" role="img" aria-label="A round's entry time, then its hunt">
+          <p class="entry"><b>Entry</b> <span data-term="entry-time"></span></p>
+          <p class="hunt"><b>Hunt</b> <span data-term="hunt-time"></span></p>
+        </div>
+        <ol class="halves">
+          <li class="card words slab"><h3>1. Enter</h3><p>Entry costs <span data-term="entry"></span> for each octopus in the lowest league, twice that in the next and four times in the highest. Once it's in, an octopus's brain is locked until the round ends, and it can't be sold or moved.</p></li>
+          <li class="card words slab"><h3>2. Reveal</h3><p>A block that doesn't exist yet when you enter decides the reef, so players can't train for it.</p></li>
+          <li class="card words slab"><h3>3. Hunt</h3><p>Every attempt has its own number and its own luck. Your browser tries 0, 1, 2 and so on until your octopus catches every fish. A better brain gets there in fewer tries.</p></li>
+          <li class="card words slab"><h3>4. Claim</h3><p>The contract replays your winning attempt to check it. When time runs out, the lowest one takes <span data-term="winner"></span> of the pot.</p></li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <div class="bottom">
+        <canvas data-sea="floor" aria-hidden="true"></canvas>
+        <div class="head">
+          <div>
+            <h2>Teach one before you buy one</h2>
+            <p>A free lesson takes a minute or two, and you don't need a wallet.</p>
+          </div>
+          <div class="row"><a class="btn" href="./#brains">Give a free lesson</a><a class="btn quiet" href="./arena.html">See the arena</a></div>
+        </div>
+      </div>
+      <div class="base">
+        <div class="columns">
+          <div><a class="logo" href="./"><img src="./wordmark.svg" width="255" height="39" alt="Octomind home" loading="lazy" /></a><p id="links"></p></div>
+          <div><h3>Octopuses</h3><ul><li><a href="./#mint">Mint one</a></li><li><a href="./octopuses.html">See who's in there</a></li><li><a href="./#originals">The twenty</a></li></ul></div>
+          <div><h3>The game</h3><ul><li><a href="./#brains">Free lesson</a></li><li><a href="./arena.html">Arena</a></li><li><a href="./champions.html">Champions</a></li></ul></div>
+          <div><h3>The rules</h3><ul><li><a href="./guide.html">Guide</a></li><li><a href="./guide.html#fair">Is it fair?</a></li><li><a href="./guide.html#risks">Risks and privacy</a></li></ul></div>
+        </div>
+        <p class="small">Racing costs real money, and only one octopus wins each round. The contract is a prototype and hasn't been independently audited. Octomind is an independent project on Ink, not run or endorsed by it.</p>
+      </div>
+    </footer>
+
+    <p id="slip" class="slab" role="status"></p>
+    <dialog id="dialog" class="slab" aria-labelledby="dialog-title"></dialog>
+  </body>
+</html>
